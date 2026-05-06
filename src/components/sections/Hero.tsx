@@ -46,31 +46,45 @@ export function Hero({ ready = true }: HeroProps) {
 
       {/* Главный заголовок — асимметрично, рваной сеткой */}
       <div className="relative z-10 grid min-h-[100svh] grid-cols-12 gap-y-8 px-6 pt-28 pb-28 md:px-10 md:pt-32 md:pb-32">
-        {/* Левая часть: огромное имя */}
-        <div className="col-span-12 md:col-span-9 flex flex-col justify-center">
-          <SplitTextReveal as="h1" className="text-mega font-display" by="word" stagger={0.08} start="mount" delay={0.4}>
+        {/* Левая часть: огромное имя.
+            Размер подобран так, чтобы самое длинное слово ("Кыргызстана") уверенно
+            помещалось на любом viewport: clamp(3rem, 11vw, 11rem). На 4K не вылетает,
+            на мобиле читается. */}
+        <div className="col-span-12 flex flex-col justify-center">
+          <SplitTextReveal
+            as="h1"
+            className="text-[clamp(3rem,11vw,11rem)] leading-[0.92] font-display"
+            by="word" stagger={0.08} start="mount" delay={0.4}
+          >
             Creative
           </SplitTextReveal>
 
-          <div className="flex items-end gap-4 md:gap-8 -mt-1 md:-mt-2">
-            <SplitTextReveal as="h1" className="text-mega font-display italic text-acid" by="word" stagger={0.08} start="mount" delay={0.65}>
-              Developer
-            </SplitTextReveal>
-          </div>
+          <SplitTextReveal
+            as="h1"
+            className="text-[clamp(3rem,11vw,11rem)] leading-[0.92] font-display italic text-acid -mt-1 md:-mt-2"
+            by="word" stagger={0.08} start="mount" delay={0.65}
+          >
+            Developer
+          </SplitTextReveal>
 
-          <SplitTextReveal as="h1" className="text-mega font-display" by="word" stagger={0.08} start="mount" delay={0.9}>
+          <SplitTextReveal
+            as="h1"
+            className="text-[clamp(3rem,11vw,11rem)] leading-[0.92] font-display -mt-1 md:-mt-2"
+            by="word" stagger={0.08} start="mount" delay={0.9}
+          >
             из Кыргызстана.
           </SplitTextReveal>
         </div>
 
-        {/* Правая колонка: вертикальный мета-блок */}
+        {/* Описание + локальное время — отдельной строкой ПОД заголовком (не сбоку).
+            Так заголовок не наезжает на мета-блок и хорошо дышит. */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.4, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="col-span-12 md:col-span-3 flex flex-col justify-end gap-6 md:items-end mt-10 md:mt-0"
+          className="col-span-12 md:col-start-7 md:col-span-6 flex flex-col gap-5 md:items-end mt-8 md:mt-12"
         >
-          <p className="max-w-[26ch] font-sans text-[var(--muted)] md:text-right text-base leading-relaxed">
+          <p className="max-w-[44ch] font-sans text-[var(--muted)] md:text-right text-base md:text-lg leading-relaxed">
             Делаю production-сайты, Telegram-боты и админ-панели для студий и брендов Кыргызстана и СНГ.
             Next.js, NestJS, Prisma — и всё, что нужно, чтобы это жило в проде.
           </p>

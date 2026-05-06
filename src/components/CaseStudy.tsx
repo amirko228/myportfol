@@ -37,7 +37,7 @@ export function CaseStudy({ project }: Props) {
         <div className="px-6 md:px-10">
           <SplitTextReveal
             as="h1"
-            className="font-display text-mega leading-[0.86] tracking-tightest"
+            className="font-display text-[clamp(3rem,12vw,12rem)] leading-[0.92] tracking-tightest"
             by="word"
             stagger={0.06}
             start="mount"
@@ -130,7 +130,7 @@ export function CaseStudy({ project }: Props) {
           </div>
           <Link href={`/work/${next.slug}`} className="group block">
             <div className="grid grid-cols-12 gap-4 md:gap-6 items-center">
-              <h3 className="col-span-12 md:col-span-7 font-display text-mega leading-[0.86] tracking-tightest">
+              <h3 className="col-span-12 md:col-span-7 font-display text-[clamp(3rem,10vw,10rem)] leading-[0.92] tracking-tightest">
                 {next.title}
               </h3>
               <div className="col-span-12 md:col-span-5 relative aspect-[4/3]">
