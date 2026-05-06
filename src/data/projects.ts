@@ -2,7 +2,9 @@ export interface CaseSection {
   heading: string;
   body: string;
   /** Если задано — внутри секции рисуется собственная иллюстрация. */
-  illustration?: 'booking' | 'admin' | 'monorepo' | 'leads' | 'docker' | 'map' | 'antispam';
+  illustration?:
+    | 'booking' | 'admin' | 'monorepo' | 'leads' | 'docker'
+    | 'map' | 'antispam' | 'reservation' | 'events';
 }
 
 export interface Project {
@@ -132,44 +134,6 @@ export const projects: Project[] = [
           illustration: 'antispam',
         },
       ],
-      nextSlug: 'craftbar',
-    },
-  },
-
-  {
-    slug: 'craftbar',
-    title: 'CraftBar',
-    client: 'Крафтовый бар · Кыргызстан',
-    year: 2025,
-    role: 'Full-stack · Продукт',
-    duration: '5 недель',
-    tags: ['Next.js 14', 'NestJS · Prisma', 'Telegram Bot', 'Booking · POS', 'Docker'],
-    description:
-      'Платформа крафтового бара: сайт-витрина с меню и афишей, онлайн-бронь столиков и ивентов, Telegram-бот для гостей и админка для бара.',
-    accent: '#D9871F',
-    longread: {
-      intro:
-        'Бару нужен был не очередной "сайт с инстаграмом и часами работы", а инструмент: меню обновляется один раз и сразу видно везде, бронь идёт без созвонов, ивенты выкатываются за 2 минуты до публикации. Решено как платформа: сайт + бот + админка на одной БД.',
-      sections: [
-        {
-          heading: 'Меню · афиша',
-          body:
-            'Меню разбито по категориям (крафт-разлив, классика, авторские коктейли, кухня) с фото и описанием. Афиша — события с обратным отсчётом до начала, лимитом мест, ссылкой на бронь. Контент тащится из админки, без хардкода в коде. ISR — обновление кеша каждые 60 секунд.',
-          illustration: 'admin',
-        },
-        {
-          heading: 'Бронирование',
-          body:
-            'Гость выбирает дату, число гостей, столик. Расчёт доступности на лету учитывает длительность брони, бакфер на уборку и приоритет залов. Подтверждение приходит и гостю в Telegram, и хостес в админский чат.',
-          illustration: 'booking',
-        },
-        {
-          heading: 'Telegram-бот · POS',
-          body:
-            'Бот для гостей — меню, акции, история заказов, повторение. Бот для бара — заявки, статусы, дневной отчёт по бронированию и популярным позициям. NestJS + nestjs-telegraf держит обе роли через scenes.',
-          illustration: 'docker',
-        },
-      ],
       nextSlug: 'viking-pub',
     },
   },
@@ -190,21 +154,21 @@ export const projects: Project[] = [
         'Пабу нужен был не просто сайт-визитка с меню, а инструмент: бронь столиков с учётом типа зала, ивенты с лимитом мест и регистрацией, обновление меню без программиста. Сделано как Next.js 15 + Prisma на одной БД с админкой — без отдельного API-сервиса.',
       sections: [
         {
-          heading: 'Меню · ивенты',
-          body:
-            'Меню разбито на разделы (разлив, классика, авторские коктейли, кухня) с фотографиями и метаданными. Ивенты — отдельная сущность с типом, датой, лимитом мест, обратным отсчётом и собственной регистрацией. Server Actions Next 15 — никаких ручных API-ручек.',
-          illustration: 'admin',
-        },
-        {
           heading: 'Бронь столиков',
           body:
-            'Гость выбирает дату, число гостей и тип столика (бар, кабинка, основной зал). Расчёт доступности на лету учитывает длительность брони, ёмкость зала и параллельные ивенты. Подтверждение — на сайте и опционально в Telegram. Статусы: pending → confirmed → seated → completed / cancelled.',
-          illustration: 'booking',
+            'Гость выбирает дату, время, число гостей и тип столика (бар-стойка, кабинка, основной зал). Расчёт доступности на лету учитывает длительность брони, ёмкость зала и параллельные ивенты. Статусы: pending → confirmed → seated → completed / cancelled. Подтверждение — на сайте и опционально в Telegram.',
+          illustration: 'reservation',
+        },
+        {
+          heading: 'Афиша · ивенты',
+          body:
+            'Ивенты — отдельная сущность с типом (concert / tasting / quiz / dj), датой, лимитом мест, обратным отсчётом и собственной регистрацией через EventRegistration. Контент тащится из админки, на сайт уезжает через ISR — обновление кеша каждые 60 секунд, без перевыкатывания билда.',
+          illustration: 'events',
         },
         {
           heading: 'Архитектура',
           body:
-            'Single-app: Next.js 15 (App Router, turbopack) + Prisma 6 + Postgres. Radix UI + RHF + Zod в формах. Docker Compose поднимает Postgres локально, в проде — managed Postgres. Никакого NestJS, никакой второй базы — паб не нуждается в монорепо.',
+            'Single-app: Next.js 15 (App Router, turbopack) + Prisma 6 + Postgres. Server Actions для форм, Radix UI + RHF + Zod в UI. Docker Compose поднимает Postgres локально, в проде — managed Postgres. Никакого NestJS, никакой второй базы — паб не нуждается в монорепо.',
           illustration: 'docker',
         },
       ],
