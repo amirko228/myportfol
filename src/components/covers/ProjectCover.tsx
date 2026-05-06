@@ -3,6 +3,7 @@
 import { MiraBeautyCover } from './MiraBeautyCover';
 import { JelezBetonCover } from './JelezBetonCover';
 import { TrashMapCover } from './TrashMapCover';
+import { VikingPubCover } from './VikingPubCover';
 
 interface Props {
   slug: string;
@@ -18,6 +19,8 @@ export function ProjectCover({ slug, className, compact }: Props) {
       return <JelezBetonCover className={className} compact={compact} />;
     case 'trashmap':
       return <TrashMapCover className={className} compact={compact} />;
+    case 'viking-pub':
+      return <VikingPubCover className={className} compact={compact} />;
     default:
       return <div className={className} />;
   }
