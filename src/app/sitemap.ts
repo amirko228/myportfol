@@ -1,0 +1,14 @@
+import { MetadataRoute } from 'next';
+import { projects } from '@/data/projects';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = 'https://myportfol.dev';
+  return [
+    { url: `${base}/`, lastModified: new Date(), priority: 1 },
+    ...projects.map((p) => ({
+      url: `${base}/work/${p.slug}`,
+      lastModified: new Date(),
+      priority: 0.8,
+    })),
+  ];
+}
