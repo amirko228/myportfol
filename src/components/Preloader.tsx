@@ -106,7 +106,7 @@ export function Preloader({ onComplete, duration = 1200 }: Props) {
 
         {/* Подпись слева */}
         <div className="absolute bottom-5 left-5 md:bottom-10 md:left-10 font-mono text-[10px] uppercase tracking-[0.3em] text-bone/40">
-          karakol · folio
+          kyrgyzstan · folio
         </div>
 
         {/* Тонкий progress-bar внизу */}

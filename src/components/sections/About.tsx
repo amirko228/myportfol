@@ -67,9 +67,8 @@ export function About() {
         </h2>
 
         <div className="mt-10 md:mt-12 space-y-3 hidden md:block">
-          <LocalTime label="Каракол" tz="Asia/Bishkek" />
+          <LocalTime label="Кыргызстан" tz="Asia/Bishkek" />
           <div className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--muted)] leading-relaxed">
-            <div>Иссык-Кульская обл., KG</div>
             <div>Открыт к работе удалённо</div>
             <div>Ru · Ky · En</div>
           </div>

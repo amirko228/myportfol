@@ -91,8 +91,8 @@ export function TrashMapCover({ className, compact = false }: Props) {
 
       {/* Координаты в углу */}
       <div className="absolute top-6 right-6 md:top-10 md:right-10 font-mono text-[9px] md:text-[10px] uppercase tracking-[0.22em] text-[#7AE65E]/70 text-right">
-        <div>42.49° N · 78.39° E</div>
-        <div className="opacity-50">karakol · KG</div>
+        <div>view: world</div>
+        <div className="opacity-50">zoom 4</div>
       </div>
 
       {/* Стандартный значок цели в углу */}

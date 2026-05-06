@@ -80,7 +80,7 @@ export function Nav() {
 
         {/* Правая колонка */}
         <div className="flex items-center gap-3 md:gap-4">
-          <LocalTime className="hidden md:flex" label="Каракол" tz="Asia/Bishkek" />
+          <LocalTime className="hidden md:flex" label="Кыргызстан" tz="Asia/Bishkek" />
           <ThemeToggle />
           <button
             aria-label={open ? 'Закрыть меню' : 'Открыть меню'}
@@ -168,7 +168,7 @@ export function Nav() {
                 transition={{ delay: 0.5, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="border-t border-[var(--line)] pt-4 flex items-center justify-between"
               >
-                <LocalTime label="Каракол" tz="Asia/Bishkek" />
+                <LocalTime label="Кыргызстан" tz="Asia/Bishkek" />
                 <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[var(--muted)]">
                   KG · 2026
                 </span>

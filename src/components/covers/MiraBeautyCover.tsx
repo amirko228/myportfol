@@ -78,7 +78,7 @@ export function MiraBeautyCover({ className, compact = false }: Props) {
         compact ? 'p-5 md:p-7' : '',
       )}>
         <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-ink/70 mb-3">
-          бьюти · каракол · 2025
+          бьюти · кыргызстан · 2025
         </div>
         <div className={cn(
           'font-display italic leading-[0.86] tracking-tightest text-ink',

@@ -31,7 +31,7 @@ export const projects: Project[] = [
   {
     slug: 'mira-beauty',
     title: 'Mira Beauty',
-    client: 'Mira Beauty Studio · Каракол',
+    client: 'Mira Beauty Studio · Кыргызстан',
     year: 2025,
     role: 'Full-stack · Design Engineering',
     duration: '6 недель',

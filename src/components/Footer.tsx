@@ -23,7 +23,7 @@ export function Footer() {
         </div>
 
         <div className="col-span-12 md:col-span-4 md:text-right flex flex-col md:items-end gap-2">
-          <LocalTime label="Каракол" tz="Asia/Bishkek" />
+          <LocalTime label="Кыргызстан" tz="Asia/Bishkek" />
           <div className="flex gap-4 font-mono text-xs uppercase tracking-[0.22em]">
             <Link
               href="/privacy"

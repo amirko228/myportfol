@@ -37,8 +37,7 @@ export function Hero({ ready = true }: HeroProps) {
       {/* Декоративные мета-метки в углах — скрыты на узких мобильных, чтобы не наезжать на заголовок */}
       <div className="hidden sm:block absolute top-20 md:top-24 left-6 md:left-10 z-10 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--muted)]">
         <div>[ folio · 2026 ]</div>
-        <div>каракол · кыргызстан</div>
-        <div>42.4914° N  ·  78.3935° E</div>
+        <div>кыргызстан · KG</div>
       </div>
       <div className="hidden md:block absolute top-24 right-6 md:right-10 z-10 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--muted)] text-right">
         <div>v0.1 · stable</div>
@@ -60,7 +59,7 @@ export function Hero({ ready = true }: HeroProps) {
           </div>
 
           <SplitTextReveal as="h1" className="text-mega font-display" by="word" stagger={0.08} start="mount" delay={0.9}>
-            из Каракола.
+            из Кыргызстана.
           </SplitTextReveal>
         </div>
 
@@ -72,10 +71,10 @@ export function Hero({ ready = true }: HeroProps) {
           className="col-span-12 md:col-span-3 flex flex-col justify-end gap-6 md:items-end mt-10 md:mt-0"
         >
           <p className="max-w-[26ch] font-sans text-[var(--muted)] md:text-right text-base leading-relaxed">
-            Делаю production-сайты, Telegram-боты и админ-панели для студий и брендов Каракола, Бишкека и СНГ.
+            Делаю production-сайты, Telegram-боты и админ-панели для студий и брендов Кыргызстана и СНГ.
             Next.js, NestJS, Prisma — и всё, что нужно, чтобы это жило в проде.
           </p>
-          <LocalTime label="Сейчас в Караколе" tz="Asia/Bishkek" />
+          <LocalTime label="Кыргызстан" tz="Asia/Bishkek" />
         </motion.div>
       </div>
 

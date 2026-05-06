@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: '%s · m/folio',
   },
   description:
-    'Портфолио creative & full-stack developer-а из Каракола, Кыргызстан. Next.js, NestJS, Prisma, Three.js, GLSL.',
+    'Портфолио creative & full-stack developer-а из Кыргызстана. Next.js, NestJS, Prisma, Three.js, GLSL.',
   keywords: ['creative developer', 'WebGL', 'Three.js', 'GLSL', 'portfolio', 'awwwards'],
   authors: [{ name: 'm/' }],
   openGraph: {
